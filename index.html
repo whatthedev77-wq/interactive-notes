@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panoramic Indian Painting - Class 11 Interactive Notes</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a237e 0%, #283593 50%, #3949ab 100%);
+            padding: 20px;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid #1a237e;
+        }
+
+        h1 {
+            color: #1a237e;
+            font-size: 2.2em;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 1.1em;
+            margin: 5px 0;
+        }
+
+        .book-name {
+            color: #3949ab;
+            font-weight: bold;
+            font-size: 1em;
+            margin-top: 10px;
+        }
+
+        /* Navigation Menu */
+        .nav-menu {
+            background: linear-gradient(135deg, #e8eaf6 0%, #c5cae9 100%);
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+
+        .nav-menu h3 {
+            color: #1a237e;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .nav-buttons {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 10px;
+        }
+
+        .nav-btn {
+            background: white;
+            color: #1a237e;
+            padding: 12px 20px;
+            border: 2px solid #1a237e;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .nav-btn:hover {
+            background: #1a237e;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(26, 35, 126, 0.3);
+        }
+
+        /* Unit Sections */
+        .unit {
+            margin-bottom: 30px;
+            border: 2px solid #1a237e;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .unit-header {
+            background: linear-gradient(135deg, #1a237e 0%, #283593 100%);
+            color: white;
+            padding: 18px 25px;
+            font-size: 1.4em;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s;
+        }
+
+        .unit-header:hover {
+            background: linear-gradient(135deg, #283593 0%, #3949ab 100%);
+        }
+
+        .arrow {
+            transition: transform 0.3s;
+            font-size: 0.8em;
+        }
+
+        .arrow.open {
+            transform: rotate(90deg);
+        }
+
+        .unit-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+        }
+
+        .unit-content.open {
+            max-height: 10000px;
+        }
+
+        /* Topic Sections */
+        .topic {
+            margin: 20px;
+            padding: 18px;
+            background: #f5f5f5;
+            border-left: 5px solid #3949ab;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .topic:hover {
+            background: #e8eaf6;
+            transform: translateX(8px);
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        .topic-title {
+            font-weight: bold;
+            color: #1a237e;
+            margin-bottom: 10px;
+            font-size: 1.15em;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .topic-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            color: #333;
+        }
+
+        .topic-content.open {
+            max-height: 3000px;
+            margin-top: 12px;
+        }
+
+        .subtopic {
+            font-weight: bold;
+            color: #3949ab;
+            margin: 12px 0 6px 0;
+            font-size: 1.05em;
+        }
+
+        .content-point {
+            margin: 6px 0;
+            padding-left: 20px;
+            position: relative;
+            font-size: 0.95em;
+        }
+
+        .content-point:before {
+            content: "●";
+            position: absolute;
+            left: 5px;
+            color: #3949ab;
+        }
+
+        .important-box {
+            background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%);
+            padding: 12px;
+            border-radius: 8px;
+            margin: 12px 0;
+            border-left: 4px solid #ff6f00;
+        }
+
+        .important-box strong {
+            color: #d84315;
+        }
+
+        /* Questions Section */
+        .questions-section {
+            margin-top: 40px;
+            background: linear-gradient(135deg, #e91e63 0%, #c2185b 100%);
+            padding: 25px;
+            border-radius: 15px;
+            color: white;
+        }
+
+        .questions-section h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            font-size: 1.8em;
+        }
+
+        .question-card {
+            background: white;
+            color: #333;
+            padding: 18px;
+            margin: 18px 0;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+        }
+
+        .question-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+
+        .q-text {
+            font-weight: bold;
+            color: #c2185b;
+            margin-bottom: 10px;
+            font-size: 1.05em;
+        }
+
+        .q-marks {
+            display: inline-block;
+            background: #c2185b;
+            color: white;
+            padding: 3px 10px;
+            border-radius: 15px;
+            font-size: 0.85em;
+            margin-left: 10px;
+        }
+
+        .answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            color: #555;
+            padding-left: 15px;
+            border-left: 3px solid #c2185b;
+        }
+
+        .answer.open {
+            max-height: 2000px;
+            margin-top: 12px;
+        }
+
+        .answer p {
+            margin: 8px 0;
+        }
+
+        .mini-arrow {
+            display: inline-block;
+            transition: transform 0.3s;
+            font-size: 0.85em;
+            margin-left: 8px;
+        }
+
+        .mini-arrow.open {
+            transform: rotate(90deg);
+        }
+
+        /* Tips Section */
+        .tips-section {
+            background: linear-gradient(135deg, #c5cae9 0%, #9fa8da 100%);
+            padding: 20px;
+            border-radius: 15px;
+            margin: 30px 0;
+        }
+
+        .tips-section h3 {
+            color: #1a237e;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .tip-item {
+            background: white;
+            padding: 10px 15px;
+            margin: 8px 0;
+            border-radius: 8px;
+            border-left: 4px solid #1a237e;
+        }
+
+        /* Search Box */
+        .search-box {
+            margin: 20px 0;
+            padding: 15px;
+            background: #f5f5f5;
+            border-radius: 10px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 12px 20px;
+            border: 2px solid #1a237e;
+            border-radius: 25px;
+            font-size: 1em;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        .search-box input:focus {
+            box-shadow: 0 0 15px rgba(26, 35, 126, 0.3);
+        }
+
+        /* Scroll to top button */
+        .scroll-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #1a237e;
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            transition: all 0.3s;
+            z-index: 1000;
+        }
+
+        .scroll-top:hover {
+            background: #283593;
+            transform: translateY(-5px);
+        }
+
+        .scroll-top.show {
+            display: flex;
+        }
+
+        /* Print friendly */
+        @media print {
+            body {
+                background: white;
+            }
+            .nav-menu, .search-box, .scroll-top {
+                display: none;
+            }
+        }
+
+        /* Mobile responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+            h1 {
+                font-size: 1.6em;
+            }
+            .unit-header {
+                font-size: 1.2em;
+                padding: 15px;
+            }
+            .nav-buttons {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="scroll-top" id="scrollTop" onclick="scrollToTop()">
+        ↑
+    </div>
+
+    <div class="container">
+        <div class="header">
+            <h1>🎨 PANORAMIC INDIAN PAINTING</h1>
+            <div class="subtitle">Class 11 CBSE - Fine Arts (Painting 049)</div>
+            <div class="subtitle">Interactive Study Notes: Unit 1 & Unit 2</div>
+            <div class="book-name">📚 Reference Book: Vishal Publishing</div>
+        </div>
+
+        <!-- Search Box -->
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="🔍 Search topics, artworks, or keywords..." onkeyup="searchContent()">
+        </div>
+
+        <!-- Navigation Menu -->
+        <div class="nav-menu">
+            <h3>📑 Quick Navigation</h3>
+            <div class="nav-buttons">
+                <button class="nav-btn" onclick="scrollToSection('unit1')">Unit 1: Pre-Historic & Indus Valley</button>
+                <button class="nav-btn" onclick="scrollToSection('unit2')">Unit 2: Buddhist, Jain & Hindu Art</button>
+                <button class="nav-btn" onclick="scrollToSection('questions')">Important Questions</button>
+                <button class="nav-btn" onclick="scrollToSection('tips')">Exam Tips</button>
+                <button class="nav-btn" onclick="expandAll()">Expand All Sections</button>
+                <button class="nav-btn" onclick="collapseAll()">Collapse All Sections</button>
+            </div>
+        </div>
+
+        <!-- UNIT 1 -->
+        <div class="unit" id="unit1">
+            <div class="unit-header" onclick="toggleUnit('unit1-content', 'arrow-unit1')">
+                <span>📚 UNIT 1: Pre-Historic Rock Paintings and Art of Indus Valley</span>
+                <span class="arrow" id="arrow-unit1">▶</span>
+            </div>
+            <div class="unit-content" id="unit1-content">
+                
+                <!-- Section A: Pre-Historic -->
+                <div class="topic" onclick="toggleTopic('topic1-1')">
+                    <div class="topic-title">
+                        <span>A. PRE-HISTORIC ROCK PAINTINGS</span>
+                        <span class="mini-arrow" id="arrow-topic1-1">▶</span>
+                    </div>
+                    <div class="topic-content" id="topic1-1">
+                        <div class="subtopic">Introduction</div>
+                        <div class="content-point">Rock paintings are the earliest evidence of human artistic expression</div>
+                        <div class="content-point">Found in rock shelters and caves across India</div>
+                        <div class="content-point"><strong>Period:</strong> Upper Paleolithic to Mesolithic Age (40,000 BCE - 10,000 BCE)</div>
+                        
+                        <div class="subtopic">Important Sites</div>
+                        <div class="content-point"><strong>Bhimbetka (Madhya Pradesh):</strong> Most famous site, UNESCO World Heritage Site</div>
+                        <div class="content-point"><strong>Other Sites:</strong> Mirzapur (UP), Kumaon Hills (Uttarakhand), Pachmarhi (MP)</div>
+                        
+                        <div class="subtopic">Characteristics</div>
+                        <div class="content-point"><strong>Subject Matter:</strong> Animals (bison, wild boar, elephant, tiger, rhinoceros), hunting scenes, dancing figures, handprints</div>
+                        <div class="content-point"><strong>Colors Used:</strong> Red (iron oxide/hematite), White (limestone/chalk), Green (from leaves), Yellow (ochre)</div>
+                        <div class="content-point"><strong>Technique:</strong> Natural pigments mixed with water and animal fat, applied with fingers, sticks, or brushes made from animal hair</div>
+                        <div class="content-point"><strong>Style:</strong> Simple, linear, stick-like figures; dynamic movement; overlapping of images from different periods</div>
+                        
+                        <div class="subtopic">Significance</div>
+                        <div class="content-point">Provides insights into prehistoric life, social organization, and beliefs</div>
+                        <div class="content-point">Shows early human's connection with nature and environment</div>
+                        <div class="content-point">Evidence of religious and ritualistic practices</div>
+                        
+                        <div class="important-box">
+                            <strong>⚡ EXAM TIP:</strong> Remember Bhimbetka location (MP), colors used (red, white, green), and main subjects (animals + hunting)
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section B: Indus Valley - Sculpture -->
+                <div class="topic" onclick="toggleTopic('topic1-2')">
+                    <div class="topic-title">
+                        <span>B. ART OF INDUS VALLEY CIVILIZATION - SCULPTURE</span>
+                        <span class="mini-arrow" id="arrow-topic1-2">▶</span>
+                    </div>
+                    <div class="topic-content" id="topic1-2">
+                        <div class="subtopic">Introduction</div>
+                        <div class="content-point"><strong>Period:</strong> 3300 BCE to 1300 BCE (Mature phase: 2600-1900 BCE)</div>
+                        <div class="content-point">Also known as Harappan Civilization</div>
+                        <div class="content-point"><strong>Major Sites:</strong> Harappa, Mohenjo-daro, Lothal, Kalibangan, Dholavira, Banawali</div>
+                        
+                        <div class="subtopic">1. Bronze Sculpture - Dancing Girl</div>
+                        <div class="content-point"><strong>Site:</strong> Mohenjo-daro</div>
+                        <div class="content-point"><strong>Material:</strong> Bronze</div>
+                        <div class="content-point"><strong>Dimensions:</strong> 10.5 cm × 5 cm × 2.5 cm</div>
+                        <div class="content-point"><strong>Date:</strong> Circa 2500 BCE</div>
+                        <div class="content-point"><strong>Technique:</strong> Lost-wax (Cire Perdue) method</div>
+                        <div class="content-point"><strong>Features:</strong> Standing in tribhanga pose, right hand on hip, left arm heavily bangled, nude figure, short hair/bun</div>
+                        <div class="content-point"><strong>Significance:</strong> Shows advanced metallurgy and naturalistic portrayal</div>
+                        <div class="content-point"><strong>Current Location:</strong> National Museum, New Delhi</div>
+                        
+                        <div class="subtopic">2. Stone Sculpture - Male Torso (Harappa)</div>
+                        <div class="content-point"><strong>Material:</strong> Red Limestone</div>
+                        <div class="content-point"><strong>Dimensions:</strong> 9.2 cm × 5.8 cm × 3 cm</div>
+                        <div class="content-point"><strong>Features:</strong> Headless and limbless, naturalistic modeling, smooth polished surface, realistic anatomy</div>
+                        <div class="content-point"><strong>Current Location:</strong> National Museum, New Delhi</div>
+                        
+                        <div class="subtopic">3. Priest-King/Bearded Man</div>
+                        <div class="content-point"><strong>Site:</strong> Mohenjo-daro</div>
+                        <div class="content-point"><strong>Material:</strong> Steatite (soapstone)</div>
+                        <div class="content-point"><strong>Features:</strong> Wearing trefoil-patterned shawl, fillet/headband on head, half-closed eyes (meditative pose), short beard</div>
+                        <div class="content-point"><strong>Significance:</strong> Possibly a priest or ruler; shows social hierarchy</div>
+                        
+                        <div class="subtopic">4. Mother Goddess</div>
+                        <div class="content-point"><strong>Material:</strong> Terracotta</div>
+                        <div class="content-point"><strong>Dimensions:</strong> 22 cm × 8 cm × 5 cm</div>
+                        <div class="content-point"><strong>Features:</strong> Female figure with elaborate headdress, wearing necklaces and girdles</div>
+                        <div class="content-point"><strong>Significance:</strong> Religious significance; worship of mother goddess/fertility cult</div>
+                        
+                        <div class="important-box">
+                            <strong>⚡ REMEMBER:</strong> Dancing Girl - Lost wax technique | Priest King - Trefoil pattern | Male Torso - Red limestone
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Seals and Pottery -->
+                <div class="topic" onclick="toggleTopic('topic1-3')">
+                    <div class="topic-title">
+                        <span>C. SEALS AND POTTERY OF INDUS VALLEY</span>
+                        <span class="mini-arrow" id="arrow-topic1-3">▶</span>
+                    </div>
+                    <div class="topic-content" id="topic1-3">
+                        <div class="subtopic">SEALS</div>
+                        <div class="content-point"><strong>Material:</strong> Steatite (soft stone)</div>
+                        <div class="content-point"><strong>Size:</strong> Approximately 2.5 cm × 2.5 cm × 1.4 cm</div>
+                        <div class="content-point"><strong>Shape:</strong> Usually square, some rectangular</div>
+                        <div class="content-point"><strong>Features:</strong> Animal figures (unicorn, bull, elephant, rhinoceros, tiger), Harappan script (undeciphered), boss/knob on back for handling</div>
+                        <div class="content-point"><strong>Most Famous:</strong> Unicorn seal, Pashupati seal (proto-Shiva in yogic posture surrounded by animals)</div>
+                        <div class="content-point"><strong>Purpose:</strong> Trade, identification, administrative purposes</div>
+                        
+                        <div class="subtopic">POTTERY</div>
+                        <div class="content-point"><strong>Types:</strong> Red and black pottery</div>
+                        <div class="content-point"><strong>Technique:</strong> Made on potter's wheel (well-fired)</div>
+                        <div class="content-point"><strong>Designs:</strong> Geometric patterns, plant motifs, animal figures (birds, fish, pipal leaves)</div>
+                        <div class="content-point"><strong>Colors:</strong> Black designs on red surface</div>
+                        <div class="content-point"><strong>Shapes:</strong> Jars, dishes, vases with narrow necks</div>
+                        
+                        <div class="important-box">
+                            <strong>⚡ KEY POINT:</strong> Seals - Steatite with animals + script | Pottery - Red & black, wheel-made
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- UNIT 2 -->
+        <div class="unit" id="unit2">
+            <div class="unit-header" onclick="toggleUnit('unit2-content', 'arrow-unit2')">
+                <span>🏛️ UNIT 2: Buddhist, Jain and Hindu Art (3rd Century BCE - 8th Century CE)</span>
+                <span class="arrow" id="arrow-unit2">▶</span>
+            </div>
+            <div class="unit-content" id="unit2-content">
+                
+                <!-- Mauryan Period -->
+                <div class="topic" onclick="toggleTopic('topic2-1')">
+                    <div class="topic-title">
+                        <span>A. MAURYAN PERIOD (322-185 BCE)</span>
+                        <span class="mini-arrow" id="arrow-topic2-1">▶</span>
+                    </div>
+                    <div class="topic-content" id="topic2-1">
+                        <div class="subtopic">Introduction</div>
+                        <div class="content-point">Emperor Ashoka (273-232 BCE) - Great patron of Buddhism</div>
+                        <div class="content-point">First major dynasty to create monumental art</div>
+                        
+                        <div class="subtopic">Characteristics</div>
+                        <div class="content-point"><strong>Material:</strong> Polished sandstone (Chunar sandstone)</div>
+                        <div class="content-point"><strong>Technique:</strong> High polish finish (Mauryan polish)</div>
+                        <div class="content-point"><strong>Features:</strong> Monolithic pillars, animal capitals, realistic modeling</div>
+                        
+                        <div class="subtopic">Important Works</div>
+                        <div class="content-point"><strong>Ashokan Pillars:</strong> Pillars with edicts, topped with animal capitals (lion, bull, elephant)</div>
+                        <div class="content-point"><strong>Sarnath Lion Capital:</strong> Four lions back-to-back, Dharmachakra, abacus with animals (elephant, horse, bull, lion), adopted as National Emblem of India</div>
+                        <div class="content-point"><strong>Yaksha and Yakshini figures:</strong> Large stone sculptures, folk deities</div>
+                        
+                        <div class="important-box">
+                            <strong>⚡ KEY POINT:</strong> Mauryan polish + Lion Capital of Sarnath = National Emblem
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Buddhist Stupas -->
+                <div class="topic" onclick="toggleTopic('topic2-2')">
+                    <div class="topic-title">
+                        <span>B. BUDDHIST STUPAS AND SCULPTURE</span>
+                        <span class="mini-arrow" id="arrow-topic2-2">▶</span>
+                    </div>
+                    <div class="topic-content" id="topic2-2">
+                        <div class="subtopic">STUPAS</div>
+                        <div class="content-point"><strong>Definition:</strong> Hemispherical mound containing relics of Buddha</div>
+                        <div class="content-point"><strong>Parts:</strong> Anda (dome), Harmika (railing on top), Chattravali (umbrella), Vedika (railing), Torana (gateways)</div>
+                        <div class="content-point"><strong>Famous Stupas:</strong> Sanchi (MP), Bharhut (MP), Amaravati (AP)</div>
+                        
+                        <div class="subtopic">Sanchi Stupa (Madhya Pradesh)</div>
+                        <div class="content-point"><strong>Period:</strong> 3rd century BCE (expanded by later dynasties)</div>
+                        <div class="content-point"><strong>Features:</strong> Four ornate toranas (gateways) with Jataka tales, no direct image of Buddha (aniconism)</div>
+                        <div class="content-point"><strong>Symbols used:</strong> Empty throne, Bodhi tree, footprints, dharmachakra, lotus</div>
+                        <div class="content-point"><strong>UNESCO:</strong> World Heritage Site</div>
+                        
+                        <div class="important-box">
+                            <strong>⚡ REMEMBER:</strong> Sanchi = 4 toranas + Jataka tales + Aniconic symbols
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ajanta Caves -->
+                <div class="topic" onclick="toggleTopic('topic2-3')">
+                    <div class="topic-title">
+                        <span>C. AJANTA CAVE PAINTINGS</span>
+                        <span class="mini-arrow" id="arrow-topic2-3">▶</span>
+                    </div>
+                    <div class="topic-content" id="topic2-3">
+                        <div class="subtopic">Introduction</div>
+                        <div class="content-point"><strong>Location:</strong> Maharashtra</div>
+                        <div class="content-point"><strong>Period:</strong> 2nd century BCE to 5th century CE (in two phases)</div>
+                        <div class="content-point"><strong>Total Caves:</strong> 29 (4 Chaityas/prayer halls, 25 Viharas/monasteries)</div>
+                        <div class="content-point"><strong>Technique:</strong> Rock-cut caves, fresco painting (wet plaster)</div>
+                        
+                        <div class="subtopic">Padmapani Bodhisattva (Cave 1)</div>
+                        <div class="content-point"><strong>Period:</strong> 5th century CE</div>
+                        <div class="content-point"><strong>Description:</strong> Compassionate Bodhisattva holding blue lotus</div>
+                        <div class="content-point"><strong>Features:</strong> Graceful pose, crown and jewelry, dark complexion, serene expression</div>
+                        <div class="content-point"><strong>Technique:</strong> Fresco on prepared wall surface</div>
+                        
+                        <div class="subtopic">Maravijaya (Cave 26)</div>
+                        <div class="content-point"><strong>Type:</strong> High relief sculpture</div>
+                        <div class="content-point"><strong>Subject:</strong> Buddha's victory over Mara (demon)</div>
+                        <div class="content-point"><strong>Period:</strong> 5th century CE</div>
+                        
+                        <div class="subtopic">Characteristics of Ajanta Paintings</div>
+                        <div class="content-point">Depicts Jataka tales (Buddha's previous births)</div>
+                        <div class="content-point">Rich colors - red, yellow, blue, green, white</div>
+                        <div class="content-point">Graceful figures with rhythmic lines</div>
+                        <div class="content-point">Use of shading to create three-dimensionality</div>
+                        <div class="content-point">No use of perspective; flat backgrounds</div>
+                        <div class="content-point">Depicts royal court life, common people, and nature</div>
+                        
+                        <div class="important-box">
+                            <strong>⚡ REMEMBER:</strong> Ajanta = 29 caves | Padmapani = Blue Lotus | Fresco = Wet plaster technique
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Temple Sculpture -->
+                <div class="topic" onclick="toggleTopic('topic2-4')">
+                    <div class="topic-title">
+                        <span>D. INDIAN TEMPLE SCULPTURE (6th-13th Century CE)</span>
+                        <span class="mini-arrow" id="arrow-topic2-4">▶</span>
+                    </div>
+                    <div class="topic-content" id="topic2-4">
+                        <div class="subtopic">1. Descent of Ganga (Arjuna's Penance)</div>
+                        <div class="content-point"><strong>Period:</strong> Pallava Dynasty, 7th century CE</div>
+                        <div class="content-point"><strong>Location:</strong> Mahabalipuram (Tamil Nadu)</div>
+                        <div class="content-point"><strong>Material:</strong> Granite rock (open-air relief)</div>
+                        <div class="content-point"><strong>Size:</strong> 96 feet long, 43 feet high</div>
+                        <div class="content-point"><strong>Subject:</strong> Descent of river Ganga from heaven; Arjuna's penance</div>
+                        <div class="content-point"><strong>Features:</strong> Natural rock cleft as river, hundreds of figures (gods, humans, animals, celestial beings), elephants, nagas</div>
+                        
+                        <div class="subtopic">2. Ravana Shaking Mount Kailash</div>
+                        <div class="content-point"><strong>Period:</strong> Rashtrakuta Dynasty, 8th century CE</div>
+                        <div class="content-point"><strong>Location:</strong> Kailasanatha Temple, Ellora (Maharashtra)</div>
+                        <div class="content-point"><strong>Subject:</strong> Demon king Ravana trying to lift Mount Kailash; Shiva pressing it down with toe</div>
+                        <div class="content-point"><strong>Features:</strong> Dynamic composition, Ravana's multiple heads and arms, Parvati clinging to Shiva</div>
+                        
+                        <div class="subtopic">3. Trimurti (Elephanta Caves)</div>
+                        <div class="content-point"><strong>Period:</strong> 6th-7th century CE</div>
+                        <div class="content-point"><strong>Location:</strong> Elephanta Island, Mumbai</div>
+                        <div class="content-point"><strong>Size:</strong> About 20 feet high</div>
+                        <div class="content-point"><strong>Subject:</strong> Three-faced Shiva - Central (calm), Right (fierce), Left (feminine)</div>
+                        
+                        <div class="subtopic">4. Other Important Sculptures</div>
+                        <div class="content-point"><strong>Vishnu-Lakshmi (Khajuraho):</strong> Chandela Dynasty, 10th century CE</div>
+                        <div class="content-point"><strong>Cymbal Player (Konark):</strong> Ganga Dynasty, 13th century CE</div>
+                        <div class="content-point"><strong>Mother and Child (Dilwara):</strong> Solanki Dynasty, 13th century CE, white marble</div>
+                    </div>
+                </div>
+
+                <!-- South Indian Bronzes -->
+                <div class="topic" onclick="toggleTopic('topic2-5')">
+                    <div class="topic-title">
+                        <span>E. SOUTH INDIAN BRONZE SCULPTURE</span>
+                        <span class="mini-arrow" id="arrow-topic2-5">▶</span>
+                    </div>
+                    <div class="topic-content" id="topic2-5">
+                        <div class="subtopic">Introduction</div>
+                        <div class="content-point"><strong>Period:</strong> Chola Dynasty (9th-13th century CE)</div>
+                        <div class="content-point"><strong>Technique:</strong> Lost-wax (Cire Perdue) casting method</div>
+                        <div class="content-point"><strong>Material:</strong> Panchaloha (five-metal alloy: copper, brass, lead, silver, gold)</div>
+                        <div class="content-point"><strong>Purpose:</strong> Temple worship, processions</div>
+                        
+                        <div class="subtopic">1. Nataraja (Dancing Shiva)</div>
+                        <div class="content-point"><strong>Period:</strong> Chola period, 12th century CE</div>
+                        <div class="content-point"><strong>Location Found:</strong> Thanjavur district (Tamil Nadu)</div>
+                        <div class="content-point"><strong>Current Location:</strong> National Museum, New Delhi</div>
+                        
+                        <div class="content-point"><strong>Iconography - Four Arms:</strong></div>
+                        <div class="content-point">• Upper right: Damaru (drum) - creation</div>
+                        <div class="content-point">• Upper left: Fire - destruction</div>
+                        <div class="content-point">• Lower right: Abhaya mudra - protection</div>
+                        <div class="content-point">• Lower left: Gaja hasta - pointing to raised foot (salvation)</div>
+                        
+                        <div class="content-point"><strong>Other Features:</strong></div>
+                        <div class="content-point">• Dancing in Ananda Tandava pose</div>
+                        <div class="content-point">• Circle of flames (prabhamandala)</div>
+                        <div class="content-point">• Dwarf demon Apasmara under foot (ignorance)</div>
+                        <div class="content-point">• Matted hair flying, third eye on forehead</div>
+                        <div class="content-point"><strong>Symbolism:</strong> Cosmic dance of creation, preservation, and destruction</div>
+                        
+                        <div class="subtopic">2. Uma (Parvati Devi)</div>
+                        <div class="content-point"><strong>Period:</strong> Chola period, 11th century CE</div>
+                        <div class="content-point"><strong>Features:</strong> Graceful female figure, tribhanga pose, elaborate jewelry and crown, serene expression</div>
+                        <div class="content-point"><strong>Significance:</strong> Consort of Shiva, represents divine feminine energy (Shakti)</div>
+                        
+                        <div class="important-box">
+                            <strong>⚡ EXAM ESSENTIAL:</strong> Nataraja - 4 arms (damaru + fire + abhaya + gaja hasta), Apasmara demon, cosmic dance | Chola bronze - Lost wax + Panchaloha
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Indo-Islamic Architecture -->
+                <div class="topic" onclick="toggleTopic('topic2-6')">
+                    <div class="topic-title">
+                        <span>F. INDO-ISLAMIC ARCHITECTURE</span>
+                        <span class="mini-arrow" id="arrow-topic2-6">▶</span>
+                    </div>
+                    <div class="topic-content" id="topic2-6">
+                        <div class="subtopic">Introduction</div>
+                        <div class="content-point">Fusion of Indian and Islamic architectural elements</div>
+                        <div class="content-point"><strong>Period:</strong> From 12th century CE onwards (Delhi Sultanate and Mughal period)</div>
+                        <div class="content-point"><strong>Main Features:</strong> Arches, domes, minarets, calligraphy, geometric patterns, jali work</div>
+                        
+                        <div class="subtopic">Key Elements</div>
+                        <div class="content-point"><strong>Arch:</strong> True arch using voussoirs (wedge-shaped stones)</div>
+                        <div class="content-point"><strong>Dome:</strong> Hemispherical or bulbous covering</div>
+                        <div class="content-point"><strong>Minaret:</strong> Tall tower for call to prayer</div>
+                        <div class="content-point"><strong>Mihrab:</strong> Niche in mosque wall indicating direction of Mecca</div>
+                        <div class="content-point"><strong>Pietra Dura:</strong> Inlay work with semi-precious stones</div>
+                        <div class="content-point"><strong>Calligraphy:</strong> Arabic inscriptions from Quran</div>
+                        
+                        <div class="subtopic">Important Examples</div>
+                        <div class="content-point">Qutub Minar (Delhi) - 1193 CE</div>
+                        <div class="content-point">Alai Darwaza (Delhi) - First true arch in India</div>
+                        <div class="content-point">Taj Mahal (Agra) - Mughal architecture masterpiece</div>
+                        <div class="content-point">Humayun's Tomb (Delhi) - First garden tomb</div>
+                        <div class="content-point">Jama Masjid (Delhi) - Largest mosque in India</div>
+                        
+                        <div class="important-box">
+                            <strong>⚡ KEY FEATURES:</strong> Arch + Dome + Minaret = Structure | Pietra Dura + Calligraphy = Decoration
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- IMPORTANT QUESTIONS SECTION -->
+        <div class="questions-section" id="questions">
+            <h2>📝 IMPORTANT EXAMINATION QUESTIONS</h2>
+
+            <!-- Unit 1 Questions -->
+            <div style="background: rgba(255,255,255,0.1); padding: 15px; border-radius: 10px; margin-bottom: 20px;">
+                <h3 style="margin-bottom: 15px;">UNIT 1 QUESTIONS</h3>
+
+                <div class="question-card" onclick="toggleAnswer('q1')">
+                    <div class="q-text">
+                        Q1. Describe the main characteristics of Pre-Historic Rock Paintings with reference to Bhimbetka.
+                        <span class="q-marks">5 marks</span>
+                    </div>
+                    <div class="answer" id="q1">
+                        <p><strong>Answer:</strong></p>
+                        <p>Pre-historic rock paintings represent the earliest form of human artistic expression found in rock shelters and caves. Bhimbetka in Madhya Pradesh is the most famous site and a UNESCO World Heritage Site.</p>
+                        <p><strong>Main Characteristics:</strong></p>
+                        <p>• <strong>Period:</strong> Dating from Upper Paleolithic to Mesolithic Age (40,000 BCE to 10,000 BCE)</p>
+                        <p>• <strong>Subject Matter:</strong> Mainly depicts animals like bison, wild boar, elephant, tiger, rhinoceros, and human activities such as hunting scenes, dancing figures, and handprints</p>
+                        <p>• <strong>Colors:</strong> Limited palette of red (from iron oxide/hematite), white (from limestone/chalk), and green (from leaves). Yellow ochre was also occasionally used</p>
+                        <p>• <strong>Technique:</strong> Natural pigments were mixed with water and animal fat and applied using fingers, sticks, or brushes made from animal hair</p>
+                        <p>• <strong>Style:</strong> Simple, linear, stick-like figures showing dynamic movement. Multiple layers show overlapping of images from different time periods</p>
+                        <p>• <strong>Significance:</strong> These paintings provide valuable insights into prehistoric life, social organization, religious beliefs, and early human's deep connection with nature and environment</p>
+                    </div>
+                </div>
+
+                <div class="question-card" onclick="toggleAnswer('q2')">
+                    <div class="q-text">
+                        Q2. Explain the Lost-wax (Cire Perdue) technique with reference to the Dancing Girl of Mohenjo-daro.
+                        <span class="q-marks">4 marks</span>
+                    </div>
+                    <div class="answer" id="q2">
+                        <p><strong>Answer:</strong></p>
+                        <p>The Lost-wax or Cire Perdue technique is an ancient method of metal casting used to create the famous Dancing Girl bronze sculpture from Mohenjo-daro (circa 2500 BCE).</p>
+                        <p><strong>Process:</strong></p>
+                        <p>1. A wax model of the desired sculpture is created with all details</p>
+                        <p>2. The wax model is covered with layers of clay to form a mold</p>
+                        <p>3. The mold is heated, causing the wax to melt and drain out, leaving a hollow cavity</p>
+                        <p>4. Molten bronze is poured into the hollow mold through channels</p>
+                        <p>5. After cooling, the clay mold is broken to reveal the bronze sculpture</p>
+                        <p>6. Final finishing and polishing is done</p>
+                        <p><strong>Dancing Girl Features:</strong> 10.5 cm tall bronze figure standing in tribhanga pose, right hand on hip, left arm heavily decorated with bangles, showing advanced metallurgical skills of Indus Valley Civilization. Currently preserved in National Museum, New Delhi.</p>
+                    </div>
+                </div>
+
+                <div class="question-card" onclick="toggleAnswer('q3')">
+                    <div class="q-text">
+                        Q3. Write short notes on the seals of Indus Valley Civilization.
+                        <span class="q-marks">5 marks</span>
+                    </div>
+                    <div class="answer" id="q3">
+                        <p><strong>Answer:</strong></p>
+                        <p>The seals of Indus Valley Civilization are one of the most distinctive artifacts that provide insights into the civilization's trade, religion, and script.</p>
+                        <p><strong>Physical Characteristics:</strong></p>
+                        <p>• <strong>Material:</strong> Made of steatite (soft soapstone)</p>
+                        <p>• <strong>Size:</strong> Usually square-shaped, approximately 2.5 cm × 2.5 cm × 1.4 cm</p>
+                        <p>• <strong>Features:</strong> Animal figures engraved on the front, Harappan script (still undeciphered) inscriptions, boss or perforated knob on the back for handling or wearing</p>
+                        <p><strong>Common Animal Motifs:</strong> Unicorn (most common - about 60% of seals), Humped bull, Elephant, rhinoceros, tiger, Composite animals</p>
+                        <p><strong>Famous Examples:</strong> Pashupati Seal - Shows a figure seated in yogic posture surrounded by animals (elephant, tiger, rhinoceros, buffalo), considered proto-Shiva</p>
+                        <p><strong>Purpose and Significance:</strong> Used for trade and commercial purposes for marking goods, served as identification markers or stamps, had administrative and religious significance, show artistic excellence and standardization across the civilization</p>
+                    </div>
+                </div>
+
+                <div class="question-card" onclick="toggleAnswer('q4')">
+                    <div class="q-text">
+                        Q4. Compare the Dancing Girl and Male Torso sculptures of Indus Valley Civilization.
+                        <span class="q-marks">4 marks</span>
+                    </div>
+                    <div class="answer" id="q4">
+                        <p><strong>Answer:</strong></p>
+                        <p><strong>Dancing Girl (Mohenjo-daro):</strong> Material: Bronze | Size: 10.5 cm × 5 cm × 2.5 cm | Technique: Lost-wax method | Features: Standing nude figure in tribhanga pose, right hand on hip, left arm with multiple bangles, shows movement and grace</p>
+                        <p><strong>Male Torso (Harappa):</strong> Material: Red Limestone | Size: 9.2 cm × 5.8 cm × 3 cm | Features: Headless and limbless torso, naturalistic modeling of human anatomy, smooth polished surface, realistic chest and shoulders</p>
+                        <p><strong>Comparison:</strong> Both show advanced sculptural skills and understanding of human anatomy. Dancing Girl demonstrates metallurgical expertise while Male Torso shows stone carving mastery. Both exhibit naturalistic and realistic approach to human form. Dancing Girl is complete figure showing costume and ornaments, while Male Torso focuses purely on anatomical accuracy. Both are currently preserved in National Museum, New Delhi</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Unit 2 Questions -->
+            <div style="background: rgba(255,255,255,0.1); padding: 15px; border-radius: 10px;">
+                <h3 style="margin-bottom: 15px;">UNIT 2 QUESTIONS</h3>
+
+                <div class="question-card" onclick="toggleAnswer('q5')">
+                    <div class="q-text">
+                        Q5. Describe the main features of Ajanta cave paintings with special reference to Padmapani Bodhisattva.
+                        <span class="q-marks">6 marks</span>
+                    </div>
+                    <div class="answer" id="q5">
+                        <p><strong>Answer:</strong></p>
+                        <p>Ajanta caves in Maharashtra represent the finest examples of ancient Indian Buddhist cave art and paintings, created between 2nd century BCE and 5th century CE.</p>
+                        <p><strong>General Features:</strong> Total 29 caves (4 Chaityas and 25 Viharas), Fresco technique (painting on wet plaster), Subject matter depicts Jataka tales and Buddhist teachings, Rich color palette (red, yellow, blue, green, white), Graceful figures with rhythmic lines, Use of shading for 3D effect, No linear perspective</p>
+                        <p><strong>Padmapani Bodhisattva (Cave 1):</strong></p>
+                        <p>• <strong>Period:</strong> 5th century CE</p>
+                        <p>• <strong>Features:</strong> Holding a blue lotus in right hand (padma = lotus, pani = hand), graceful tribhanga pose, adorned with crown, necklaces and jewelry, dark complexion, serene and compassionate expression, surrounded by celestial beings and attendants</p>
+                        <p>• <strong>Technique:</strong> Painted using fresco method on prepared wall surface with fine brushwork</p>
+                        <p>• <strong>Significance:</strong> Represents compassion and wisdom in Buddhist philosophy. The lotus symbolizes purity and spiritual enlightenment</p>
+                        <p>• <strong>Artistic Excellence:</strong> Shows mastery over line, color, and composition. The figure displays perfect balance between divine and human qualities</p>
+                    </div>
+                </div>
+
+                <div class="question-card" onclick="toggleAnswer('q6')">
+                    <div class="q-text">
+                        Q6. Explain the symbolism and iconography of Nataraja (Dancing Shiva).
+                        <span class="q-marks">5 marks</span>
+                    </div>
+                    <div class="answer" id="q6">
+                        <p><strong>Answer:</strong></p>
+                        <p>Nataraja is one of the most iconic representations of Lord Shiva created during the Chola period (12th century CE) using the lost-wax bronze casting technique.</p>
+                        <p><strong>Four Arms (cosmic powers):</strong></p>
+                        <p>• Upper right: damaru (drum) - creation and sound of creation</p>
+                        <p>• Upper left: agni (fire) - destruction and transformation</p>
+                        <p>• Lower right: abhaya mudra - protection and blessing</p>
+                        <p>• Lower left: gaja hasta pointing to raised foot - liberation and salvation</p>
+                        <p><strong>Other Elements:</strong> Prabhamandala (ring of flames) - universe and cycles of creation/destruction, Apasmara (dwarf demon) under right foot - ignorance crushed by Shiva, Matted hair flying - vigor of dance, Third eye - spiritual wisdom, Snake - kundalini energy, Ganga in matted hair</p>
+                        <p><strong>Overall Symbolism:</strong> The cosmic dance (Ananda Tandava) creates, preserves, and destroys the universe in endless cycles. Embodies five cosmic activities: creation, preservation, destruction, illusion, and liberation.</p>
+                    </div>
+                </div>
+
+                <div class="question-card" onclick="toggleAnswer('q7')">
+                    <div class="q-text">
+                        Q7. Write a detailed note on 'Descent of Ganga' rock relief sculpture at Mahabalipuram.
+                        <span class="q-marks">5 marks</span>
+                    </div>
+                    <div class="answer" id="q7">
+                        <p><strong>Answer:</strong></p>
+                        <p>The 'Descent of Ganga' (also known as Arjuna's Penance) is one of the largest rock relief sculptures in the world, created during the Pallava dynasty in the 7th century CE at Mahabalipuram, Tamil Nadu.</p>
+                        <p><strong>Physical Features:</strong> Material: Granite rock | Size: 96 feet long, 43 feet high | Type: Open-air bas-relief sculpture</p>
+                        <p><strong>Subject:</strong> Two interrelated themes - (1) King Bhagiratha's penance to bring Ganga from heaven, (2) Arjuna's penance to obtain Shiva's weapon</p>
+                        <p><strong>Composition:</strong> Natural cleft represents descending river Ganga, Central figure in standing penance pose, Shiva granting boon, Nagas (snake deities) around cleft, Life-size elephants, Celestial beings flying above, Animals and birds (lions, deer, monkeys), Hundreds of human figures (sages, ascetics, common people)</p>
+                        <p><strong>Artistic Excellence:</strong> Dynamic composition with over 100 figures, Masterful use of space and natural rock, Varied depths creating visual rhythm, Naturalistic animal portrayal, Integration of mythology with nature</p>
+                        <p><strong>Significance:</strong> Represents the pinnacle of Pallava rock-cut art and is considered one of the greatest artistic achievements in Indian art history.</p>
+                    </div>
+                </div>
+
+                <div class="question-card" onclick="toggleAnswer('q8')">
+                    <div class="q-text">
+                        Q8. Describe the main features of Indo-Islamic architecture in India.
+                        <span class="q-marks">4 marks</span>
+                    </div>
+                    <div class="answer" id="q8">
+                        <p><strong>Answer:</strong></p>
+                        <p>Indo-Islamic architecture represents a unique synthesis of Indian and Islamic traditions from the 12th century onwards.</p>
+                        <p><strong>Main Structural Features:</strong> True arch using voussoirs, Hemispherical or bulbous domes, Minarets (tall towers for call to prayer), Spacious courtyards surrounded by cloisters</p>
+                        <p><strong>Decorative Features:</strong> Calligraphy (Arabic inscriptions from Quran), Geometric patterns (avoiding figurative representation), Arabesque (floral and foliate patterns), Jali work (perforated stone screens), Pietra Dura (inlay with semi-precious stones), Colored tiles (blue, green, yellow)</p>
+                        <p><strong>Elements Borrowed from Indian Architecture:</strong> Use of local materials (red sandstone, marble), Adoption of brackets, balconies, and chajjas, Integration of pillared halls, Lotus motifs and bell-and-chain patterns</p>
+                        <p><strong>Examples:</strong> Qutub Minar, Alai Darwaza, Taj Mahal, Humayun's Tomb, Jama Masjid, Fatehpur Sikri</p>
+                    </div>
+                </div>
+
+                <div class="question-card" onclick="toggleAnswer('q9')">
+                    <div class="q-text">
+                        Q9. What are the main features of Mauryan sculpture?
+                        <span class="q-marks">3 marks</span>
+                    </div>
+                    <div class="answer" id="q9">
+                        <p><strong>Answer:</strong></p>
+                        <p>• <strong>Material:</strong> Chunar sandstone (polished)</p>
+                        <p>• <strong>Mauryan Polish:</strong> Highly lustrous mirror-like finish that is still visible after 2000 years</p>
+                        <p>• <strong>Monolithic:</strong> Carved from single piece of stone</p>
+                        <p>• <strong>Types:</strong> Animal capitals (lion, bull, elephant), Yaksha-Yakshini figures, pillars with edicts</p>
+                        <p>• <strong>Style:</strong> Realistic and naturalistic modeling showing Persian influence</p>
+                        <p>• <strong>Example:</strong> Lion Capital of Sarnath (National Emblem of India) showing four lions back-to-back with Dharmachakra and abacus decorated with animals</p>
+                    </div>
+                </div>
+
+                <div class="question-card" onclick="toggleAnswer('q10')">
+                    <div class="q-text">
+                        Q10. Differentiate between Chaitya and Vihara in Buddhist cave architecture.
+                        <span class="q-marks">3 marks</span>
+                    </div>
+                    <div class="answer" id="q10">
+                        <p><strong>Answer:</strong></p>
+                        <p><strong>Chaitya (Prayer Hall):</strong> Used for worship and congregation, Contains a stupa at the end, Apsidal (horseshoe-shaped) plan, Has rows of pillars creating a nave and aisles, Large arched entrance window for light</p>
+                        <p><strong>Vihara (Monastery):</strong> Residential quarters for monks, Contains small cells around a central hall, Square or rectangular plan, Used for meditation, study, and living, Later viharas have Buddha shrine in the back</p>
+                    </div>
+                </div>
+
+                <div class="question-card" onclick="toggleAnswer('q11')">
+                    <div class="q-text">
+                        Q11. Write short note on Trimurti sculpture at Elephanta.
+                        <span class="q-marks">3 marks</span>
+                    </div>
+                    <div class="answer" id="q11">
+                        <p><strong>Answer:</strong></p>
+                        <p>The Trimurti (three-faced Shiva) is a magnificent sculpture located in Elephanta Caves, Maharashtra, dating from 6th-7th century CE.</p>
+                        <p>• <strong>Size:</strong> Colossal bust about 20 feet (6 meters) high carved in stone</p>
+                        <p>• <strong>Three Faces represent:</strong></p>
+                        <p>  - Central face (Tatpurusha): Calm, meditative, representing Shiva as the preserver</p>
+                        <p>  - Right face (Aghora): Fierce, mustached, representing Shiva as the destroyer</p>
+                        <p>  - Left face (Vamadeva/Ardhanarishvara): Feminine, gentle, representing Shiva as the creator</p>
+                        <p>• <strong>Symbolism:</strong> Represents the unity of three aspects of the divine - creation, preservation, and destruction</p>
+                        <p>• The sculpture showcases masterful stone carving with serene expression and perfect balance</p>
+                        <p>• Elephanta Caves are a UNESCO World Heritage Site</p>
+                    </div>
+                </div>
+
+                <div class="question-card" onclick="toggleAnswer('q12')">
+                    <div class="q-text">
+                        Q12. Explain the significance of Buddhist symbols used in early Buddhist art.
+                        <span class="q-marks">4 marks</span>
+                    </div>
+                    <div class="answer" id="q12">
+                        <p><strong>Answer:</strong></p>
+                        <p>In early Buddhist art (pre-1st century CE), Buddha was not depicted in human form but represented through symbols. This phase is called 'Aniconic Period'.</p>
+                        <p><strong>Important Buddhist Symbols:</strong></p>
+                        <p>• <strong>Bodhi Tree:</strong> Represents Buddha's enlightenment at Bodh Gaya under the pipal tree</p>
+                        <p>• <strong>Dharmachakra (Wheel):</strong> Symbolizes Buddha's first sermon at Sarnath and the path to enlightenment. Eight spokes represent the Noble Eightfold Path</p>
+                        <p>• <strong>Lotus:</strong> Represents purity, spiritual awakening, and Buddha's birth</p>
+                        <p>• <strong>Empty Throne:</strong> Symbolizes Buddha's royal lineage and his presence</p>
+                        <p>• <strong>Footprints (Buddhapada):</strong> Represent Buddha's presence and his earthly journey</p>
+                        <p>• <strong>Stupa:</strong> Represents Buddha's Parinirvana (final liberation)</p>
+                        <p>• <strong>Parasol (Chattra):</strong> Symbol of royalty and spiritual protection</p>
+                        <p>These symbols were carved on stupas, toranas, and pillars at sites like Sanchi and Bharhut, allowing followers to worship Buddha's presence without anthropomorphic representation.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- EXAM TIPS SECTION -->
+        <div class="tips-section" id="tips">
+            <h3>🎯 EXAM PREPARATION TIPS</h3>
+            <div class="tip-item">✓ Focus on period/dynasty, location, and material for each artwork</div>
+            <div class="tip-item">✓ Remember specific features and dimensions of important sculptures</div>
+            <div class="tip-item">✓ Learn the symbolism and iconography - essential for analysis questions</div>
+            <div class="tip-item">✓ Practice drawing simple diagrams (stupas, Nataraja, temple plans)</div>
+            <div class="tip-item">✓ Connect artworks with their historical and cultural context</div>
+            <div class="tip-item">✓ For comparison questions, make clear points of similarity and difference</div>
+            <div class="tip-item">✓ Current locations (National Museum, site museums) should be mentioned</div>
+            <div class="tip-item">✓ Use proper terminology: fresco, lost-wax, tribhanga, prabhamandala, etc.</div>
+            <div class="important-box" style="margin-top: 15px;">
+                <strong>⚡ MARK DISTRIBUTION GUIDE:</strong><br>
+                2-3 marks = 3-4 points | 4-5 marks = 6-8 points | 6 marks = 8-10 detailed points
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // Toggle Unit
+        function toggleUnit(contentId, arrowId) {
+            const content = document.getElementById(contentId);
+            const arrow = document.getElementById(arrowId);
+            content.classList.toggle('open');
+            arrow.classList.toggle('open');
+        }
+
+        // Toggle Topic
+        function toggleTopic(topicId) {
+            event.stopPropagation();
+            const content = document.getElementById(topicId);
+            const arrow = document.getElementById('arrow-' + topicId);
+            content.classList.toggle('open');
+            arrow.classList.toggle('open');
+        }
+
+        // Toggle Answer
+        function toggleAnswer(answerId) {
+            const answer = document.getElementById(answerId);
+            answer.classList.toggle('open');
+        }
+
+        // Expand All
+        function expandAll() {
+            document.querySelectorAll('.unit-content, .topic-content, .answer').forEach(el => {
+                el.classList.add('open');
+            });
+            document.querySelectorAll('.arrow, .mini-arrow').forEach(el => {
+                el.classList.add('open');
+            });
+        }
+
+        // Collapse All
+        function collapseAll() {
+            document.querySelectorAll('.unit-content, .topic-content, .answer').forEach(el => {
+                el.classList.remove('open');
+            });
+            document.querySelectorAll('.arrow, .mini-arrow').forEach(el => {
+                el.classList.remove('open');
+            });
+        }
+
+        // Scroll to Section
+        function scrollToSection(sectionId) {
+            const element = document.getElementById(sectionId);
+            if (element) {
+                element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
+        // Scroll to Top
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Show/Hide Scroll to Top Button
+        window.onscroll = function() {
+            const scrollTop = document.getElementById('scrollTop');
+            if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+                scrollTop.classList.add('show');
+            } else {
+                scrollTop.classList.remove('show');
+            }
+        };
+
+        // Search Functionality
+        function searchContent() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const topics = document.querySelectorAll('.topic, .question-card');
+            
+            topics.forEach(topic => {
+                const text = topic.textContent.toLowerCase();
+                if (text.includes(searchTerm)) {
+                    topic.style.display = 'block';
+                    topic.style.background = searchTerm ? '#fff9c4' : '';
+                } else {
+                    topic.style.display = searchTerm ? 'none' : 'block';
+                }
+            });
+        }
+    </script>
+</body>
+</html>
